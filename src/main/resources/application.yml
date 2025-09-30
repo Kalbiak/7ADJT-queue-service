@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${QUEUE_DB_NAME:queue_db}
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: 5672
+    username: ${SPRING_RABBITMQ_USERNAME:guest}
+    password: ${SPRING_RABBITMQ_PASSWORD:guest}
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+hackathon:
+  messaging:
+    appointmentsExchange: ${HACKATHON_MESSAGING_APPOINTMENTS_EXCHANGE:appointments.exchange}
+    rkQueueUpdated: ${HACKATHON_MESSAGING_RK_QUEUE_UPDATED:queue.updated}
+    triageExchange: ${HACKATHON_MESSAGING_TRIAGE_EXCHANGE:triage.exchange}
+    rkTriageDone: ${HACKATHON_MESSAGING_RK_TRIAGE_DONE:triage.completed}
+    queueTriageDone: ${HACKATHON_MESSAGING_QUEUE_TRIAGE_DONE:triage.completed.queue}
+
+springdoc:
+  swagger-ui.path: /swagger-ui.html
+  api-docs.path: /v3/api-docs

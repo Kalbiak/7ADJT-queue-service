@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>QueueController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">queue-service</a> &gt; <a href="index.source.html" class="el_package">br.com.hackathon.queueservice.adapters.in.web</a> &gt; <span class="el_source">QueueController.java</span></div><h1>QueueController.java</h1><pre class="source lang-java linenums">package br.com.hackathon.queueservice.adapters.in.web;
+
+import br.com.hackathon.queueservice.adapters.in.web.dto.QueuePositionResponseDTO;
+import br.com.hackathon.queueservice.adapters.in.web.response.ApiResponse;
+import br.com.hackathon.queueservice.application.port.in.ConfirmPresenceUseCase;
+import br.com.hackathon.queueservice.application.port.in.GetPositionUseCase;
+import br.com.hackathon.queueservice.application.port.in.RescheduleUseCase;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping(&quot;/api/v1/queue&quot;)
+@RequiredArgsConstructor
+@Tag(name = &quot;Queue&quot;, description = &quot;Fila virtual: posição, confirmação e remarcação&quot;)
+public class QueueController {
+
+    private final GetPositionUseCase getUC;
+    private final ConfirmPresenceUseCase confirmUC;
+    private final RescheduleUseCase rescheduleUC;
+
+    @Operation(summary = &quot;Posição na fila por CPF&quot;)
+    @GetMapping(&quot;/position/{cpf}&quot;)
+    public ResponseEntity&lt;ApiResponse&lt;QueuePositionResponseDTO&gt;&gt; position(@PathVariable String cpf) {
+<span class="fc" id="L27">        var view = getUC.getPosition(cpf);</span>
+<span class="fc" id="L28">        var dto = new QueuePositionResponseDTO(view.cpf(), view.risk(), view.position(), view.etaMinutes(), view.status());</span>
+<span class="fc" id="L29">        return ResponseEntity.ok(new ApiResponse&lt;&gt;(&quot;OK&quot;, dto));</span>
+    }
+
+    @Operation(summary = &quot;Confirmar presença&quot;)
+    @PostMapping(&quot;/confirm/{cpf}&quot;)
+    public ResponseEntity&lt;ApiResponse&lt;QueuePositionResponseDTO&gt;&gt; confirm(@PathVariable String cpf) {
+<span class="fc" id="L35">        var view = confirmUC.confirm(cpf);</span>
+<span class="fc" id="L36">        var dto = new QueuePositionResponseDTO(view.cpf(), view.risk(), view.position(), view.etaMinutes(), view.status());</span>
+<span class="fc" id="L37">        return ResponseEntity.ok(new ApiResponse&lt;&gt;(&quot;Presença confirmada&quot;, dto));</span>
+    }
+
+    @Operation(summary = &quot;Remarcar&quot;)
+    @PostMapping(&quot;/reschedule/{cpf}&quot;)
+    public ResponseEntity&lt;ApiResponse&lt;QueuePositionResponseDTO&gt;&gt; reschedule(@PathVariable String cpf) {
+<span class="fc" id="L43">        var view = rescheduleUC.reschedule(cpf);</span>
+<span class="fc" id="L44">        var dto = new QueuePositionResponseDTO(view.cpf(), view.risk(), view.position(), view.etaMinutes(), view.status());</span>
+<span class="fc" id="L45">        return ResponseEntity.ok(new ApiResponse&lt;&gt;(&quot;Remarcação registrada&quot;, dto));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

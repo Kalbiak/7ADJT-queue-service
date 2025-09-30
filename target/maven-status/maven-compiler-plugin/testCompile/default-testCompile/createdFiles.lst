@@ -1,0 +1,17 @@
+br\com\hackathon\queueservice\config\OpenApiConfigTest.class
+br\com\hackathon\queueservice\adapters\out\persistence\QueuePersistenceAdapterTest.class
+br\com\hackathon\queueservice\application\usecase\RescheduleUseCaseImplTest.class
+br\com\hackathon\queueservice\adapters\in\web\InternalQueueControllerTest.class
+br\com\hackathon\queueservice\adapters\out\messaging\MsgPropsTest.class
+br\com\hackathon\queueservice\domain\DomainModelsTest.class
+br\com\hackathon\queueservice\config\RabbitConfigTest.class
+br\com\hackathon\queueservice\application\usecase\ConfirmPresenceUseCaseImplTest.class
+br\com\hackathon\queueservice\adapters\in\web\QueueControllerTest.class
+br\com\hackathon\queueservice\adapters\in\web\dto\QueuePositionResponseDTOTest.class
+br\com\hackathon\queueservice\adapters\out\messaging\RabbitMQQueueEventPublisherTest.class
+br\com\hackathon\queueservice\application\usecase\EnqueueUseCaseImplTest.class
+br\com\hackathon\queueservice\adapters\in\web\response\ApiResponseTest.class
+br\com\hackathon\queueservice\adapters\out\persistence\entity\QueueEntryEntityTest.class
+br\com\hackathon\queueservice\adapters\in\messaging\TriageCompletedListenerTest.class
+br\com\hackathon\queueservice\application\usecase\PriorityPolicyTest.class
+br\com\hackathon\queueservice\application\usecase\GetPositionUseCaseImplTest.class

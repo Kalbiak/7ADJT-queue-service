@@ -1,0 +1,17 @@
+C:\projeto_pos\hackathon\7ADJT-queue-service\src\test\java\br\com\hackathon\queueservice\adapters\in\messaging\TriageCompletedListenerTest.java
+C:\projeto_pos\hackathon\7ADJT-queue-service\src\test\java\br\com\hackathon\queueservice\adapters\in\web\dto\QueuePositionResponseDTOTest.java
+C:\projeto_pos\hackathon\7ADJT-queue-service\src\test\java\br\com\hackathon\queueservice\adapters\in\web\InternalQueueControllerTest.java
+C:\projeto_pos\hackathon\7ADJT-queue-service\src\test\java\br\com\hackathon\queueservice\adapters\in\web\QueueControllerTest.java
+C:\projeto_pos\hackathon\7ADJT-queue-service\src\test\java\br\com\hackathon\queueservice\adapters\in\web\response\ApiResponseTest.java
+C:\projeto_pos\hackathon\7ADJT-queue-service\src\test\java\br\com\hackathon\queueservice\adapters\out\messaging\MsgPropsTest.java
+C:\projeto_pos\hackathon\7ADJT-queue-service\src\test\java\br\com\hackathon\queueservice\adapters\out\messaging\RabbitMQQueueEventPublisherTest.java
+C:\projeto_pos\hackathon\7ADJT-queue-service\src\test\java\br\com\hackathon\queueservice\adapters\out\persistence\entity\QueueEntryEntityTest.java
+C:\projeto_pos\hackathon\7ADJT-queue-service\src\test\java\br\com\hackathon\queueservice\adapters\out\persistence\QueuePersistenceAdapterTest.java
+C:\projeto_pos\hackathon\7ADJT-queue-service\src\test\java\br\com\hackathon\queueservice\application\usecase\ConfirmPresenceUseCaseImplTest.java
+C:\projeto_pos\hackathon\7ADJT-queue-service\src\test\java\br\com\hackathon\queueservice\application\usecase\EnqueueUseCaseImplTest.java
+C:\projeto_pos\hackathon\7ADJT-queue-service\src\test\java\br\com\hackathon\queueservice\application\usecase\GetPositionUseCaseImplTest.java
+C:\projeto_pos\hackathon\7ADJT-queue-service\src\test\java\br\com\hackathon\queueservice\application\usecase\PriorityPolicyTest.java
+C:\projeto_pos\hackathon\7ADJT-queue-service\src\test\java\br\com\hackathon\queueservice\application\usecase\RescheduleUseCaseImplTest.java
+C:\projeto_pos\hackathon\7ADJT-queue-service\src\test\java\br\com\hackathon\queueservice\config\OpenApiConfigTest.java
+C:\projeto_pos\hackathon\7ADJT-queue-service\src\test\java\br\com\hackathon\queueservice\config\RabbitConfigTest.java
+C:\projeto_pos\hackathon\7ADJT-queue-service\src\test\java\br\com\hackathon\queueservice\domain\DomainModelsTest.java
